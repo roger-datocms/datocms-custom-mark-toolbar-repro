@@ -29,17 +29,6 @@
               },
               appliedStyle: { color: '#e80000' },
             },
-            // Workaround for bug 2: the same bar drawn as a <path> renders.
-            {
-              id: 'mre_two_paths',
-              label: 'SVG: two paths',
-              icon: {
-                type: 'svg',
-                viewBox: '0 0 24 24',
-                content: `<path fill="currentColor" d="${letter}"/><path fill="#e80000" d="M5 18.5h14a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1.5a1 1 0 0 1 1-1z"/>`,
-              },
-              appliedStyle: { color: '#e80000' },
-            },
           ];
         },
       });

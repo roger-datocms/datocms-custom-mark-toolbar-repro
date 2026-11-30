@@ -1,6 +1,6 @@
 # DatoCMS custom mark toolbar MRE
 
-A minimal DatoCMS plugin (`datocms-plugin-sdk@2.5.0`, no build step) that adds three custom marks to every Structured Text field. It reproduces two bugs in the Structured Text toolbar.
+A minimal DatoCMS plugin (`datocms-plugin-sdk@2.5.0`, no build step) that adds two custom marks to every Structured Text field. It reproduces two bugs in the Structured Text toolbar.
 
 Plugin URL: https://roger-datocms.github.io/datocms-custom-mark-toolbar-repro/
 
@@ -8,7 +8,7 @@ Plugin URL: https://roger-datocms.github.io/datocms-custom-mark-toolbar-repro/
 
 1. In a project, go to **Configuration → Plugins → Add new → Create new plugin** and paste the URL above.
 2. Open a record with a Structured Text field and click into the editor.
-3. Look at the three custom marks after the native ones, and hover each.
+3. Look at the two custom marks after the native ones, and hover each.
 
 ## Bug 1: custom mark icons shrink on hover
 
@@ -20,5 +20,4 @@ The button stays 28px wide. On hover, the tooltip element is added after the ico
 
 `SvgDefinition.content` is documented as the full inner content of an `<svg>` ("paths, circles, rectangles, and other SVG elements"). In practice only `<path>` elements are rendered, and only their `d` and `fill` attributes. The other elements, such as `<rect>`, `<circle>` and `<g>`, are escaped to text and disappear.
 
-- **SVG: path + rect**: the red bar (`<rect>`) is missing.
-- **SVG: two paths**: the same bar drawn as a `<path>` renders, red fill included. This is the workaround.
+The **SVG: path + rect** mark should show an "A" over a red bar. Only the "A" renders.
