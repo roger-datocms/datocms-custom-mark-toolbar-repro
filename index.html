@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8" /><title>Custom mark toolbar MRE</title></head>
+  <body>
+    <script type="module">
+      import { connect } from 'https://cdn.jsdelivr.net/npm/datocms-plugin-sdk@2.5.0/+esm';
+
+      // Placeholder glyph: a capital "A".
+      const letter = 'M11 2h2l6 14h-2.2l-1.5-3.6H8.7L7.2 16H5zm-1.5 8.4h5L12 4.6z';
+
+      connect({
+        customMarksForStructuredTextField() {
+          return [
+            // Bug 1 with a named icon: hover squeezes it.
+            {
+              id: 'mre_named_icon',
+              label: 'Named icon',
+              icon: 'palette',
+              appliedStyle: { color: '#0077ff' },
+            },
+            // Bug 2: the <rect> is dropped from the rendered icon.
+            {
+              id: 'mre_path_and_rect',
+              label: 'SVG: path + rect',
+              icon: {
+                type: 'svg',
+                viewBox: '0 0 24 24',
+                content: `<path fill="currentColor" d="${letter}"/><rect x="4" y="18.5" width="16" height="3.5" rx="1" fill="#e80000"/>`,
+              },
+              appliedStyle: { color: '#e80000' },
+            },
+            // Workaround for bug 2: the same bar drawn as a <path> renders.
+            {
+              id: 'mre_two_paths',
+              label: 'SVG: two paths',
+              icon: {
+                type: 'svg',
+                viewBox: '0 0 24 24',
+                content: `<path fill="currentColor" d="${letter}"/><path fill="#e80000" d="M5 18.5h14a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1.5a1 1 0 0 1 1-1z"/>`,
+              },
+              appliedStyle: { color: '#e80000' },
+            },
+          ];
+        },
+      });
+    </script>
+  </body>
+</html>
